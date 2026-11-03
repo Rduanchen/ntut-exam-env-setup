@@ -55,24 +55,10 @@ echo.
 echo ========================================
 echo      Starting ntut-code-tester
 echo ========================================
-
 set "TARGET_EXE=%TARGET_DIR%\NTUTOnMachineTest.exe"
-
 echo [OK] Starting application: "%TARGET_EXE%"
-
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath $env:TARGET_EXE -WorkingDirectory $env:TARGET_DIR"
-
-exit /b 0
-
-
-@REM  echo.
-@REM  echo ========================================
-@REM  echo      Starting ntut-code-tester
-@REM  echo ========================================
-@REM  set "TARGET_EXE=%TARGET_DIR%\NTUTOnMachineTest.exe"
-@REM  echo [OK] Starting application: "%TARGET_EXE%"
-@REM  start "" "%TARGET_EXE%"
-@REM  exit /b %ERRORLEVEL%
+start "" "%TARGET_EXE%"
+exit
 
 :installer_missing
 echo [Error] No non-empty ntut-code-tester installer found in "%~dp0"

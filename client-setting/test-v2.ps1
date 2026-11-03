@@ -9,14 +9,17 @@ $SPYDER_FOUND = $false
 
 Write-Host "[Check] Looking for VS Code..."
 
-$VSCODE_PATH = "$env:LOCALAPPDATA\Programs\Microsoft VS Code\bin\code.cmd"
+$VSCODE_PATH = "$env:LOCALAPPDATA\Programs\Microsoft VS Code\Code.exe"
 $DESKTOP_PATH = [Environment]::GetFolderPath("Desktop")
 
 if (Test-Path -LiteralPath $VSCODE_PATH) {
     Write-Host "  -> [OK] Found VS Code, launching..." -ForegroundColor Green
     $VSCODE_FOUND = $true
 
-    & $VSCODE_PATH $DESKTOP_PATH
+    Start-Process -FilePath "cmd.exe" `
+        -ArgumentList "/c start `"`" `"$VSCODE_PATH`" `"$DESKTOP_PATH`"" `
+        -WindowStyle Hidden
+
 } else {
     Write-Host "  -> [FAIL] VS Code not found." -ForegroundColor Red
 }
